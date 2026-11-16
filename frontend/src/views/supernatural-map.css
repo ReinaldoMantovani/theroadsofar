@@ -1,0 +1,37 @@
+.case-archive { min-height:100vh; color:#e9ddc9; background:#0c0a09; }
+.case-archive-hero { min-height:350px; display:flex; align-items:center; position:relative; background:url('/images/investigation-atmosphere.webp') center 52%/cover no-repeat; }
+.case-archive-hero-shade { position:absolute; inset:0; background:linear-gradient(90deg,#080706f5,#080706b8 50%,#08070645),linear-gradient(0deg,#0c0a09,transparent 65%); }
+.case-archive-head { width:min(1450px,95%); margin:auto; position:relative; padding:45px 0; }
+.case-archive-eyebrow { display:inline-flex; gap:9px; align-items:center; font-size:10px; color:#d26652; font-weight:900; letter-spacing:.22em; }
+.case-archive-head h1 { margin:16px 0 10px; font:normal clamp(48px,6vw,84px)/1 'Crimson Text',Georgia,serif; }
+.case-archive-head h1 em { color:#d35349; }
+.case-archive-head>p { max-width:620px; color:#b3a698; line-height:1.7; font-size:14px; }
+.case-archive-numbers { margin-top:25px; display:flex; gap:20px; flex-wrap:wrap; align-items:center; font-size:10px; color:#a39380; letter-spacing:.16em; }
+.case-archive-numbers span { display:inline-flex; align-items:center; gap:9px; }
+.case-archive-numbers b { color:#e7bca3; font-size:17px; }
+.case-archive-numbers i { width:1px; height:20px; background:#5a3a2b; }
+.case-archive-body { width:min(1450px,95%); margin:0 auto; padding:30px 0 80px; }
+.case-archive-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:17px; }
+.case-archive-bar h2 { font:italic 33px Georgia,serif; margin-top:8px; }
+.case-archive-search { background:#1e1916; border:1px solid #573f32; display:flex; align-items:center; gap:10px; min-width:min(340px,100%); padding:0 14px; color:#ac8a73; }
+.case-archive-search input { min-width:0; width:100%; background:transparent; outline:none; height:43px; color:#ead6be; font-size:12px; }
+.case-archive-regions { display:flex; flex-wrap:wrap; gap:8px; margin:25px 0; }
+.case-archive-regions button { padding:9px 15px; border:1px solid #49372b; background:#1e1916; font-size:10px; letter-spacing:.06em; color:#b5a395; }
+.case-archive-regions button.current { background:#9e3d32; border-color:#d45f4d; color:#fff; }
+.case-archive-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; }
+.case-archive-card { background:linear-gradient(140deg,#221b16,#15110f); border:1px solid #463528; overflow:hidden; box-shadow:0 14px 35px #0005; transition:transform .2s,border-color .2s; }
+.case-archive-card:hover { transform:translateY(-5px); border-color:#ad5c42; }
+.case-archive-cover { position:relative; height:195px; background:#3d2f24; }
+.case-archive-cover:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#1b110bba,transparent 50%); pointer-events:none; }
+.case-archive-cover img { width:100%; height:100%; object-fit:cover; filter:grayscale(.55) sepia(.18) contrast(1.1); }
+.case-archive-stamp { position:absolute; z-index:1; top:14px; right:13px; background:#2e1713e3; border:1px solid #ad5442; color:#e1b39e; padding:7px 8px; font-size:9px; text-transform:uppercase; letter-spacing:.1em; display:flex; gap:6px; align-items:center; }
+.case-archive-counter { position:absolute; z-index:1; left:14px; bottom:13px; font-weight:800; color:#f5e2c9; font-size:10px; letter-spacing:.2em; }
+.case-archive-card-body { padding:21px 22px; }
+.case-archive-meta { display:flex; align-items:center; gap:7px; color:#c0765c; font-size:10px; letter-spacing:.09em; }
+.case-archive-card h3 { font:italic 29px/1.08 'Crimson Text',Georgia,serif; margin:12px 0; }
+.case-archive-card p { color:#a49789; font-size:12px; line-height:1.6; min-height:45px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.case-archive-card-footer { margin-top:23px; border-top:1px solid #443126; padding-top:16px; display:flex; align-items:center; gap:7px; flex-wrap:wrap; justify-content:space-between; }
+.case-archive-card-footer span { display:flex; align-items:center; gap:6px; color:#c0a289; font-size:10px; font-weight:800; }
+.case-archive-card-footer span:last-child { color:#e08169; }
+.case-archive-empty { border:1px dashed #5b4032; padding:40px; display:flex; align-items:center; gap:15px; font:italic 19px Georgia,serif; color:#baa797; }
+@media(max-width:600px) { .case-archive-hero { min-height:320px; } .case-archive-head h1 { font-size:55px; } .case-archive-cards { grid-template-columns:1fr; } .case-archive-search { min-width:100%; } }

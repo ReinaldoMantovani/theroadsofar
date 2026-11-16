@@ -1,0 +1,54 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+.next/
+out/
+build/
+
+# Variáveis de ambiente — NUNCA commitar estes arquivos
+DEPLOY.md 
+LGPD.md
+.env
+.env.local
+.env.example    
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+backend/.env.example
+frontend/.env.local
+frontend/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads (arquivos de usuário — não versionados)
+uploads/
+backend/uploads/
+
+# Cache
+.npm
+.eslintcache
+.turbo
+*.tsbuildinfo
+
+# Docker volumes
+docker/volumes/

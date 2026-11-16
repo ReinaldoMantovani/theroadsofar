@@ -1,0 +1,112 @@
+# =============================================================================
+#  The Road So Far — Stack de desenvolvimento local
+#
+#  Uso:
+#    docker compose up -d          # inicia todos os serviços
+#    docker compose logs -f backend # acompanha logs do backend
+#    docker compose down -v         # para e remove volumes (APAGA o banco!)
+#
+#  Conexão no DBeaver (MySQL):
+#    Host: 127.0.0.1   Porta: 3302   Banco: theroadsofar
+#    Usuário: trsf_user   Senha: trsf9180   (ou root / trsf9180)
+#    Driver properties: allowPublicKeyRetrieval=true, useSSL=false
+#
+#  NUNCA use este arquivo diretamente em produção sem revisar:
+#   - Trocar senhas por valores seguros via variáveis de ambiente
+#   - Remover mapeamento de portas desnecessárias
+#   - Configurar volumes persistentes externos
+# =============================================================================
+
+services:
+
+  # ── MySQL 8 ──────────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: trsf_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-trsf9180}
+      MYSQL_DATABASE: ${DB_NAME:-theroadsofar}
+      MYSQL_USER: ${DB_USER:-trsf_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-trsf9180}
+    ports:
+      - "127.0.0.1:3302:3306"   # apenas localhost — nunca expor externamente
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-authentication-plugin=mysql_native_password
+      --innodb-buffer-pool-size=256M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-trsf9180}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - trsf_net
+
+  # ── NestJS Backend ────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development   # 'production' para imagem final
+    container_name: trsf_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: development
+      UPLOAD_DIR: /app/uploads
+      DB_HOST: db
+      DB_PORT: 3306                        # porta INTERNA do container (a 3302 é só no seu PC)
+      DB_NAME: ${DB_NAME:-theroadsofar}
+      DB_USERNAME: ${DB_USER:-trsf_user}   # o backend lê DB_USERNAME
+      DB_PASSWORD: ${DB_PASSWORD:-trsf9180}
+    ports:
+      - "127.0.0.1:3001:3001"   # apenas localhost em dev
+    volumes:
+      - ./backend/src:/app/src:ro          # hot-reload em dev
+      - uploads_data:/app/uploads          # arquivos persistentes
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - trsf_net
+    command: ["npm", "run", "start:dev"]
+
+  # ── Next.js Frontend (opcional em dev — pode rodar fora do Docker) ────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: trsf_frontend
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env
+    environment:
+      # O navegador não resolve o nome "backend"; use o endereço visto pelo seu PC
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api/v1
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - trsf_net
+    profiles:
+      - frontend   # inicie com: docker compose --profile frontend up
+
+# ── Volumes ──────────────────────────────────────────────────────────────────
+volumes:
+  db_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+# ── Networks ─────────────────────────────────────────────────────────────────
+networks:
+  trsf_net:
+    driver: bridge
